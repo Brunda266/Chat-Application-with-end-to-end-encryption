@@ -2,9 +2,10 @@ import streamlit as st
 import requests
 from Crypto.PublicKey import RSA
 from Crypto.Cipher import PKCS1_v1_5
+import os
 
 # Localhost Configuration for 100% stable sandbox testing
-BACKEND_URL = "http://127.0.0.1:8000"
+BACKEND_URL = os.getenv("BACKEND_PROD_URL", "http://127.0.0.1:8000")
 
 st.set_page_config(
     page_title="CipherChat // Cryptographic Workspace", 
